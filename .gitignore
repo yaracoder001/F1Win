@@ -1,0 +1,30 @@
+# وابستگی‌ها (برای هر دو پوشه)
+node_modules/
+**/node_modules/
+
+# فایل‌های محیطی و اطلاعات حساس (خیلی مهم!)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+
+# خروجی‌های بیلد
+dist/
+build/
+.next/
+out/
+**/dist/
+**/build/
+
+# لاگ‌ها
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# فایل‌های سیستم‌عامل و ادیتور
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
