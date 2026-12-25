@@ -1,0 +1,245 @@
+@import 'tailwindcss';
+
+@font-face {
+    font-family: 'iransns';
+    src: url('/IRANSansWeb.ttf') format('truetype');
+    font-display: swap;
+}
+
+:root {
+    /* فرمول گردی تودرتو: inner_radius = outer_radius - padding */
+    --card-outer-r: 24px;
+    --card-outer-p: 8px;
+    --card-inner-r: calc(var(--card-outer-r) - var(--card-outer-p)); /* 16px */
+
+    --sheet-outer-r: 32px;
+    --sheet-outer-p: 16px;
+    --sheet-inner-r: calc(var(--sheet-outer-r) - var(--sheet-outer-p)); /* 16px */
+
+    --box-outer-r: 24px;
+    --box-outer-p: 6px;
+    --box-inner-r: calc(var(--box-outer-r) - var(--box-outer-p)); /* 18px */
+}
+
+body {
+    width: 100%;
+    height: 100dvh;
+    font-family: 'iransns', sans-serif;
+    background: #f0efeb;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+*::-webkit-inner-spin-button {
+    display: none;
+}
+
+@layer base {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    * {
+        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 220ms ease,
+                    background-color 200ms ease,
+                    border-color 200ms ease,
+                    box-shadow 220ms ease;
+        user-select: none;
+        -webkit-user-drag: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body,
+    #root {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer components {
+    .first-load {
+        animation: firstload 280ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+    }
+
+    @keyframes firstload {
+        0% {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .card-enter {
+        animation: cardEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardEnter {
+        0% {
+            opacity: 0;
+            transform: translateY(12px) scale(0.97);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .btn-press:active {
+        transform: scale(0.96);
+    }
+
+    .nested-card {
+        border-radius: var(--card-outer-r);
+        padding: var(--card-outer-p);
+    }
+
+    .nested-card-inner {
+        border-radius: var(--card-inner-r);
+    }
+
+    .nested-box {
+        border-radius: var(--box-outer-r);
+        padding: var(--box-outer-p);
+    }
+
+    .nested-box-inner {
+        border-radius: var(--box-inner-r);
+    }
+
+    .live-pulse {
+        animation: livePulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+        0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.55;
+            transform: scale(0.92);
+        }
+    }
+
+    .swiper-slide {
+        display: flex;
+    }
+
+    .notif {
+        animation: notif 3000ms ease-in-out 1;
+    }
+
+    @keyframes notif {
+        0% {
+            top: -100px;
+            opacity: 0%;
+        }
+        6% {
+            top: 15px;
+            opacity: 100%;
+        }
+        12% {
+            top: 8px;
+        }
+        88% {
+            top: 8px;
+        }
+        94% {
+            top: 15px;
+        }
+        100% {
+            top: -100px;
+        }
+    }
+
+    .timeline {
+        animation: timeline 3000ms normal 1;
+    }
+
+    @keyframes timeline {
+        0% {
+            width: 0%;
+            background: green;
+        }
+        50% {
+            background: yellow;
+        }
+        100% {
+            width: 100%;
+        }
+    }
+
+    .swiper-container {
+        position: relative;
+        width: 100%;
+    }
+
+    .swiper-container .swiper {
+        overflow: hidden;
+    }
+
+    .coin-pagination,
+    .cars-pagination,
+    .drivers-pagination,
+    .vip-pagination {
+        position: relative !important;
+        bottom: 0 !important;
+        width: max-content !important;
+        height: max-content !important;
+        padding: 5px;
+        border-radius: 20px;
+        background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 4px !important;
+    }
+
+    .swiper-pagination-bullet-active {
+        width: 25px !important;
+        border-radius: 10px !important;
+    }
+
+    .swiper-pagination-bullet {
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 1px solid color-mix(in oklab, var(--color-black) 50%, transparent) !important;
+    }
+
+    .swiper-button-disabled {
+        opacity: 25%;
+        pointer-events: none;
+    }
+
+    .no-scrollbar {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .magnifier {
+        transition: all 200ms;
+    }
+
+    .reverse_rounded {
+        corner-shape: scoop;
+    }
+    .reverse_rounded::after {
+        corner-shape: scoop;
+    }
+}
